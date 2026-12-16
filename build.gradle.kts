@@ -6,8 +6,8 @@ import java.security.MessageDigest
 plugins { java }
 
 // Take the version and the sha256 from the release page (the SHA256SUMS file lists arbor-api-<version>.jar).
-val arborVersion = "0.3.0"
-val arborApiSha256 = "0ad4c42624c3e3ad126896e9bf17da1ca4c6f879e20469cd4f1eba63cd1f35b1"
+val arborVersion = "0.8.0"
+val arborApiSha256 = "d663ee51d5487694bc6f047429ec77b8b272573963cb4dfdf5006300cfe6cbc3"
 // -Parbor.apiUrl=file:///path/arbor-api-x.jar points the build at a local jar (a build of the Arbor repository).
 val arborApiUrl = providers.gradleProperty("arbor.apiUrl").orElse(
     "https://github.com/Arborworks/arbor/releases/download/v$arborVersion/arbor-api-$arborVersion.jar").get()
@@ -44,3 +44,6 @@ sourceSets.main {
     resources.setSrcDirs(listOf("resources"))
 }
 tasks.jar { archiveFileName.set("${project.name}.jar") }
+
+// Unit tests are plain main() programs under test/ (no JUnit, no game): scripts/unit-test.sh runs them.
+tasks.register("printApiJar") { doLast { println(apiJar.get().asFile.absolutePath) } }
