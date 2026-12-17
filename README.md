@@ -7,9 +7,13 @@ unmodified Minecraft 26.3 server and client. Click "Use this template", then:
    version, and in `build.gradle.kts` set `arborVersion` and `arborApiSha256` (pinned to 0.8.0 already; for another one take the line for
    `arbor-api-<version>.jar` in the release's `SHA256SUMS`, and set `requires-arbor` in `resources/arbor-mod.properties` to match). The build downloads that api jar once and refuses
    it if the hash differs. No Arbor checkout and no game files are needed to build.
-2. **Rename.** `rootProject.name` in `settings.gradle.kts` (it names the jar), `id` in
-   `resources/arbor-mod.properties` and in `MyMod.id()` (and the `config/my-mod.properties` name in `scripts/run-server-test.sh`), the package `example.mymod` (also under `test/`), and the class name in
-   `resources/META-INF/services/dev.danielstephenson.arbor.api.ArborMod`. The `id` must match in both places.
+2. **Rename.** `rootProject.name` in `settings.gradle.kts` (it names the jar); `id` in
+   `resources/arbor-mod.properties` and in `MyMod.id()`, which must match; every other `my-mod` in `src/` (a comment and
+   the HUD text) and in `scripts/run-server-test.sh` (the "is it loaded" check and the config file name); the package
+   `example.mymod` (also under `test/`); and the class `MyMod`, also named in
+   `resources/META-INF/services/dev.danielstephenson.arbor.api.ArborMod`. Fill in `name`, `description` and `authors`
+   in `resources/arbor-mod.properties` too. `grep -rn 'my-mod\|MyMod\|example.mymod' settings.gradle.kts resources src test scripts`
+   should then find nothing.
 3. **Build:** with a JDK 21 or newer, `./gradlew jar` (Windows: `gradlew.bat jar`) gives `build/libs/<name>.jar`.
    **Unit tests:** `scripts/unit-test.sh` builds and runs `test/**/*Test.java` (plain `main()` programs, no JUnit, no game).
 4. **Try it:** unzip the release's `arbor-<version>.zip` into an empty folder, put the official 26.3
